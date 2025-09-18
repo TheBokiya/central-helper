@@ -1,0 +1,16 @@
+{
+  "telegram_bot_token": "8361141565:AAE2CoPag5HDtcaN-zMfK39TlJdtJiTBtEo",
+  "google_sheets": {
+    "type": "service_account",
+    "project_id": "central-cafe-telegram-bot",
+    "private_key_id": "45d3f4326eee7af102698e1466a1368f36f6da87",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDY08MtGlL9BCG3\n8SOdgaVWmBewfSKK8qS4Qrmb0oAyoFKdOFoUESbRchH3kJGXdxNNAshh8NVcfBFe\n4WYLvOt1SBf6Vq8868f8OMtdezACUgbhng81MeKZbgXekhTtvpwjsnfZIN2dit34\nA/ZknxgY9+rkWdEhfihY1nEwhia5BgUtw4mis5EEBN5ioXekmExpIYaj21d7Rqug\nQqHsh5ixsjEixegv2/dMHfGBH3x6DxPvHDddBvLTPXKRvjzwhLEFUdr+CP4GviO/\n/Yh9KSSB9loU6cRxBCz73kvafl9GhxCYsEfCC04BnhYl9rV6kD/5HfKf6vL4zp9n\nVgEEAxOJAgMBAAECggEAAIFVAfzLnU5OQjT1upWFcpm0UganA9oQrmM6Nnw7kzw4\n/qfI24u2SPE+/6vFD9+Vpzph7orjaS2noE538LNC4y+Rt4iBkp7dnoW6J5O0mjsu\nfx97DpcsQ+Pab9kF40K5IpyOve4SX7fl0E2fqQvCQFCkXSrYAcyrwGU9Ha1T8Stq\n0mkOCw0aQMcS5F2tL+R5MLB3O2aq23tT9+E6kDZYk2wX7LSP1+yyeOwr6k+faDel\nQcb9ytf4j/PxsD6q4d2Lkxz0y5xoAZcNv5truiVnPYUi+xnxVtb++VylxIYh/Krx\nRPRcNq883czGpPv+aQz7tJZgEGr6QKzYUY1DdIQubwKBgQD4daZHfbeRgaoVuxhV\n07Hf01ADp2Oq62rM2cEYh9aZKQzNRXg3plpE9EcWV2jdN28mrXcYROL7J8eUTiNk\nNEMJkx10G1Thqhl0kp3iK4GzpxwktCiBqoTKb7Js3dTv6z2vzqyTCEgorL1BwcKq\nJKT3Odz0Azbwa+xmyvCUaFMTdwKBgQDfaFoxXpQ3Xpmz946TXcqfnO77afF0/Nry\ntmqqBBwlTtvMJOmFeVgf89jN8qkuB7ER7um9oayXZjXss1U6FZE4XV1LR0pLpSKG\nKz7mlYA71rMlDWTReVHtxEwtfpbOv33KPtD2M46WGJ8Jb18jkfK7+J9LaCi+OpJu\nQ5KCmp7Q/wKBgBGC4TxKrQRxWhZ8AEQUToYS86G+S3UBcJ6NfmGHOWXEEeXpzoZF\nkDkp6lS1xmtI++mC8lDgkgrXi+Z092OZl1v2ZW4IexwIjBC+QKhvHo4V6hLgK7av\n2PoXk0C/BcH/F3LroxgdzlAnlJMs39Z0DLhr+JmuHFInmRrJlNkw3SITAoGBAKkx\nXYUgLL3WPi+Gn4rJsGe7MV5keMHxsVu5fQRvgmVa2Kk9l0FHic8BHMO0MB41IwwC\n1TCRXaV3egVeN4B6zvVR+BLH1eN+F6xm2gdFV815p0i7YQwnhj28uTiHM202puxh\nMF4U47qWwPMjTnkg0iU7gGBabOjMcRNix3Vz5i0/AoGBALGaT0QSw4foHxKAOVM/\nPbwmGmhduZIQPVuBkpoJDlWfZ2+aYLuesYGjXetXx6Atz8Fi/Yt0a1zQDpm44thr\n6tSSZQoKBN9TnzfQR7Nd6GhHIEFNyWvhqhymXjubVLWNDqp1qNqAhqVG9kkw5YH0\nlt9G9ghWjdmZwh4o6EdRPTqV\n-----END PRIVATE KEY-----\n",
+    "client_email": "googlesheetapi@central-cafe-telegram-bot.iam.gserviceaccount.com",
+    "client_id": "107271524153505453973",
+    "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+    "token_uri": "https://oauth2.googleapis.com/token",
+    "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+    "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/googlesheetapi%40central-cafe-telegram-bot.iam.gserviceaccount.com",
+    "universe_domain": "googleapis.com"
+  }
+}
