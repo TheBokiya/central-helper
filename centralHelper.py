@@ -1,20 +1,34 @@
 import logging
-import json
 import re
 import gspread
+import os
+from dotenv import load_dotenv
 from datetime import datetime
 from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, ContextTypes, filters
 from oauth2client.service_account import ServiceAccountCredentials
 
-# 🔧 Load config
-with open("config.json", "r") as f:
-    config = json.load(f)
+# 🔧 Load secrets from .env
+load_dotenv()
 
-TELEGRAM_TOKEN = config["telegram_bot_token"]
-GOOGLE_CREDS = config["google_sheets"]
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 SHEET_NAME = "Copy of Central Cafe (Operation)"
 WORKSHEET_NAME = "Sale (Cash)"
+
+# Prepare Google credentials from environment variables
+GOOGLE_CREDS = {
+    "type": os.getenv("GOOGLE_SHEETS_TYPE"),
+    "project_id": os.getenv("GOOGLE_SHEETS_PROJECT_ID"),
+    "private_key_id": os.getenv("GOOGLE_SHEETS_PRIVATE_KEY_ID"),
+    "private_key": os.getenv("GOOGLE_SHEETS_PRIVATE_KEY").replace('\\n', '\n'),
+    "client_email": os.getenv("GOOGLE_SHEETS_CLIENT_EMAIL"),
+    "client_id": os.getenv("GOOGLE_SHEETS_CLIENT_ID"),
+    "auth_uri": os.getenv("GOOGLE_SHEETS_AUTH_URI"),
+    "token_uri": os.getenv("GOOGLE_SHEETS_TOKEN_URI"),
+    "auth_provider_x509_cert_url": os.getenv("GOOGLE_SHEETS_AUTH_PROVIDER_X509_CERT_URL"),
+    "client_x509_cert_url": os.getenv("GOOGLE_SHEETS_CLIENT_X509_CERT_URL"),
+    "universe_domain": os.getenv("GOOGLE_SHEETS_UNIVERSE_DOMAIN"),
+}
 
 # 📊 Google Sheets setup
 try:
