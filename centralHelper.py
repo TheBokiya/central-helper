@@ -58,10 +58,10 @@ def process_shift_handover_message(text: str):
     return shift_closing_date, total_paid
 
 # 📝 Write to Google Sheet
-def write_to_sheet(shift_closing_date: str, total_paid: str, message: str):
+def write_to_sheet(shift_closing_date: str, total_paid: str):
     if sheet:
         try:
-            sheet.append_row([shift_closing_date, total_paid, message])
+            sheet.append_row([shift_closing_date, total_paid])
         except Exception as e:
             logging.error(f"Failed to write to Google Sheet: {e}")
             raise
@@ -83,7 +83,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         try:
             shift_closing_date, total_paid = process_shift_handover_message(text)
             await update.message.reply_text(f"📅 Date: {shift_closing_date}\n💰 Total Paid: {total_paid}")
-            write_to_sheet(shift_closing_date, total_paid, text)
+            write_to_sheet(shift_closing_date, total_paid)
             await update.message.reply_text("✅ Total Paid logged to Google Sheet.")
         except ValueError as e:
             await update.message.reply_text(f"⚠️ {e}")
@@ -91,7 +91,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
             logging.error(f"Error processing message: {e}")
             await update.message.reply_text("❌ An error occurred while processing the message.")
     else:
-        await update.message.reply_text("⚠️ Unrecognized message format. Please send a valid shift handover report.")
+        logging.info("Received a message that does not match the shift handover report format. Skipping.")
 
 # 🚀 Bot setup
 def main():
