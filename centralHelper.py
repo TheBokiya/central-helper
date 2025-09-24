@@ -73,7 +73,10 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text("👋 Send me the POS report or shift handover report, and I’ll log the revenue!")
 
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    text = update.message.text
+    RESPONSE_TEXT = "📩 Received message. Checking if I need to process it... if not, I will be quiet."
+    await update.message.reply_text(RESPONSE_TEXT)
+    logging.info(RESPONSE_TEXT)
+    text = update.message.text.strip()
 
     if text.startswith("[Shift Handover] Shift Handover Report"):
         if "Shift Closing Time" not in text or "Total Paid" not in text:
@@ -85,6 +88,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
             await update.message.reply_text(f"📅 Date: {shift_closing_date}\n💰 Total Paid: {total_paid}")
             write_to_sheet(shift_closing_date, total_paid)
             await update.message.reply_text("✅ Total Paid logged to Google Sheet.")
+            logging.info(f"Logged to sheet: Date={shift_closing_date}, Total Paid={total_paid}")
         except ValueError as e:
             await update.message.reply_text(f"⚠️ {e}")
         except Exception as e:
@@ -99,7 +103,7 @@ def main():
     app = ApplicationBuilder().token(TELEGRAM_TOKEN).build()
 
     app.add_handler(CommandHandler("start", start))
-    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
+    app.add_handler(MessageHandler(filters.ALL & ~filters.COMMAND, handle_message))
 
     app.run_polling()
 
